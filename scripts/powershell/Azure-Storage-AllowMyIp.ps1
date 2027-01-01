@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Allowlist your current public IPv4 address (/32) on an Azure Storage Account firewall.
+Allowlist your current public IPv4 address on an Azure Storage Account firewall.
 
 .AUTHOR
 Shannon Eldridge-Kuehn c. 2026
@@ -21,9 +21,6 @@ Shows what would happen if the command runs. No changes are made.
 Uses Az.Storage cmdlets (no Azure CLI).
 #>
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-
 param(
     [Parameter(Mandatory=$true)]
     [string]$ResourceGroup,
@@ -34,18 +31,22 @@ param(
     [switch]$WhatIf
 )
 
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
 . "$PSScriptRoot/_Common.ps1"
 Assert-AzPowerShellReady
 
-$cidr = Get-PublicIpv4Cidr32
+# Azure Storage rejects /31 and /32 ranges, so pass the plain IP address
+$ip = Get-PublicIpv4
 
-Write-Host "About to allowlist $cidr on Storage Account: $StorageAccountName (RG: $ResourceGroup)"
+Write-Host "About to allowlist $ip on Storage Account: $StorageAccountName (RG: $ResourceGroup)"
 
 if ($WhatIf) {
-    Write-Host "WhatIf: Add-AzStorageAccountNetworkRule -ResourceGroupName $ResourceGroup -Name $StorageAccountName -IPAddressOrRange $cidr"
+    Write-Host "WhatIf: Add-AzStorageAccountNetworkRule -ResourceGroupName $ResourceGroup -Name $StorageAccountName -IPAddressOrRange $ip"
     return
 }
 
-$null = Add-AzStorageAccountNetworkRule -ResourceGroupName $ResourceGroup -Name $StorageAccountName -IPAddressOrRange $cidr
+$null = Add-AzStorageAccountNetworkRule -ResourceGroupName $ResourceGroup -Name $StorageAccountName -IPAddressOrRange $ip
 
 Write-Host "Done."

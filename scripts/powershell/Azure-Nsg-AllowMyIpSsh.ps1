@@ -27,9 +27,6 @@ Shows what would happen if the command runs. No changes are made.
 Uses Az.Network cmdlets (no Azure CLI).
 #>
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-
 param(
     [Parameter(Mandatory=$true)]
     [string]$ResourceGroup,
@@ -43,6 +40,9 @@ param(
 
     [switch]$WhatIf
 )
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
 
 . "$PSScriptRoot/_Common.ps1"
 Assert-AzPowerShellReady

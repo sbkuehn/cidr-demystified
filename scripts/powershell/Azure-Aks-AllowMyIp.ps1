@@ -28,9 +28,6 @@ Uses Az.Aks cmdlets (no Azure CLI).
 This changes the AKS control plane allowlist. Be careful not to lock yourself out.
 #>
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-
 param(
     [Parameter(Mandatory=$true)]
     [string]$ResourceGroup,
@@ -42,6 +39,9 @@ param(
 
     [switch]$WhatIf
 )
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
 
 . "$PSScriptRoot/_Common.ps1"
 Assert-AzPowerShellReady

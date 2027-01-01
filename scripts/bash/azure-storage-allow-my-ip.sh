@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Author: Shannon Eldridge-Kuehn c. 2026
-# Purpose: Allowlist your current public IPv4 address (/32) on an Azure Storage Account firewall.
+# Purpose: Allowlist your current public IPv4 address on an Azure Storage Account firewall.
 # Usage:
 #   ./azure-storage-allow-my-ip.sh <resource-group> <storage-account-name>
 
@@ -26,7 +26,8 @@ if ! az account show >/dev/null 2>&1; then
 fi
 
 
-MYIP="$(curl -fsS https://api.ipify.org)/32"
+# Azure Storage rejects /31 and /32 ranges, so pass the plain IP address
+MYIP="$(curl -fsS https://api.ipify.org)"
 
 echo "About to allowlist $MYIP on Storage Account: $SA (RG: $RG)"
 az storage account network-rule add -g "$RG" --account-name "$SA" --ip-address "$MYIP"
