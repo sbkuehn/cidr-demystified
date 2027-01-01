@@ -84,7 +84,8 @@ Connect-AzAccount
 
 ## Safety notes
 
-- These scripts allowlist a single IPv4 address as `/32`. Your public IP can change, especially on consumer ISPs and while traveling.
+- These scripts allowlist a single IPv4 address as `/32`. Azure Storage is the exception: that firewall [rejects `/31` and `/32` ranges](https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-limitations#restrictions-for-ip-network-rules), so the storage scripts pass the plain IP address.
+- Your public IP can change, especially on consumer ISPs and while traveling.
 - Read the header comments before running. Some scripts can overwrite settings, while others can merge.
 - For long lived patterns, consider Private Endpoints, VPN, Bastion, or fixed egress NAT.
 
